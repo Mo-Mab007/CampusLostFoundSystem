@@ -1,0 +1,6 @@
+out/
+*.class
+data/*.db
+.idea/
+*.iml
+.vscode/
