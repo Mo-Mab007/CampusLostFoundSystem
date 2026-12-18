@@ -11,6 +11,7 @@ A program for campus staff: record found items, take lost-item reports, search a
 - Youssef Nasr - [25102386]
 - Farah Tawfik - [25100243]
 
+
 ## Setup (one time): the database driver
 
 The database is SQLite through JDBC. Download `sqlite-jdbc-3.36.0.3.jar` from
