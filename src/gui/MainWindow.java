@@ -8,8 +8,9 @@
  *   - Youssef Nasr - [25102386]
  *   - Farah Tawfik - [25100243]
  *
- * Developed by: Mohamed (GUI bonus). The main window: a colored menu on the left, one page on the right.
- * It calls ONLY service.LostFoundSystem (through the pages). No logic and no SQL here.
+ * Developed by: Mohamed (GUI).
+ * The main window: menu on the left, one page on the right.
+ * It calls only service.LostFoundSystem (through the pages).
  */
 package gui;
 
@@ -52,7 +53,9 @@ public class MainWindow extends JFrame implements ActionListener {
         this.system = system;
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         addWindowListener(new WindowAdapter() {
-            @Override public void windowClosing(WindowEvent e) { MainWindow.this.system.close(); }
+            @Override public void windowClosing(WindowEvent e) { 
+                MainWindow.this.system.close(); 
+            }
         });
 
         pages[0] = new DashboardPage(this);
@@ -99,16 +102,6 @@ public class MainWindow extends JFrame implements ActionListener {
             side.add(Box.createVerticalStrut(4));
         }
         side.add(Box.createVerticalGlue());
-
-        JLabel who = new JLabel("Your name");
-        who.setFont(new Font("SansSerif", Font.BOLD, 12));
-        who.setForeground(new Color(0xA5B4FC));
-        side.add(who);
-        side.add(Box.createVerticalStrut(4));
-        staff.setFont(Style.BASE);
-        staff.setMaximumSize(new Dimension(Integer.MAX_VALUE, 32));
-        side.add(staff);
-        side.add(Box.createVerticalStrut(14));
 
         boolean saving = system.isDatabaseConnected();
         JLabel db = new JLabel(saving ? "Saving to the database" : "Memory only (not saved)");
@@ -157,11 +150,15 @@ public class MainWindow extends JFrame implements ActionListener {
         showPage(e.getActionCommand());
     }
 
-    // ---------- used by the pages ----------
+    // used by the pages
 
-    public LostFoundSystem getSystem() { return system; }
+    public LostFoundSystem getSystem() { 
+        return system; 
+    }
 
-    public String staffName() { return staff.getText().trim(); }
+    public String staffName() { 
+        return staff.getText().trim(); 
+    }
 
     /** Show a page: dashboard, items, lost, claims or reports. */
     public void showPage(String key) {

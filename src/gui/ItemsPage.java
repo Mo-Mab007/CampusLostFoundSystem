@@ -8,7 +8,8 @@
  *   - Youssef Nasr - [25102386]
  *   - Farah Tawfik - [25100243]
  *
- * Developed by: Mohamed (GUI bonus). Found items: add, search, see the history, mark STORED or DISPOSED.
+ * Developed by: Mohamed (GUI). 
+ * Found items: add, search, see the history, mark STORED or DISPOSED.
  */
 package gui;
 

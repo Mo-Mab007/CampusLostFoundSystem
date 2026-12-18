@@ -8,7 +8,8 @@
  *   - Youssef Nasr - [25102386]
  *   - Farah Tawfik - [25100243]
  *
- * Developed by: Mohamed (GUI bonus). Start page: how many items are in each status and which claims wait for review.
+ * Developed by: Mohamed (GUI). 
+ * Start page: how many items are in each status and which claims wait for review.
  */
 package gui;
 
@@ -34,7 +35,7 @@ public class DashboardPage extends Page implements ActionListener {
     public DashboardPage(MainWindow window) {
         super(window, "Dashboard", "What is on the shelf and what needs a decision.");
 
-        // four colored number boxes, in the order of ItemStatus (STORED, CLAIMED, DISPOSED, RETURNED)
+        // four boxes, in the order of ItemStatus (STORED, CLAIMED, DISPOSED, RETURNED)
         JPanel counts = new JPanel(new GridLayout(1, 4, 16, 0));
         counts.setOpaque(false);
         ItemStatus[] all = ItemStatus.values();

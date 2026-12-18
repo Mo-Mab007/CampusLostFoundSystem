@@ -8,9 +8,15 @@
  *   - Youssef Nasr - [25102386]
  *   - Farah Tawfik - [25100243]
  *
- * Developed by: Mohamed. Tests of the database package (needs lib/sqlite-jdbc.jar).
+ * Developed by: Mohamed. 
+ * Tests of the database package (needs lib/sqlite-jdbc.jar).
  * Run: java -cp "out:lib/*" DatabaseTest
- * Output per test: ID, what is tested, expected, actual, PASS/FAIL.
+ * Output per test: 
+ *              - ID
+ *              - what is tested
+ *              - expected
+ *              - actual
+ *              - PASS/FAIL
  */
 import database.ClaimDao;
 import database.DatabaseManager;
@@ -27,17 +33,17 @@ import model.StatusEvent;
 import structures.MyList;
 
 public class DatabaseTest {
-    private static int failures = 0;
+        private static int failures = 0;
 
-    public static void main(String[] args) {
+        public static void main(String[] args) {
         String path = "data/test_db.db";
         new File(path).delete();
 
         DatabaseManager db = new DatabaseManager(path);
         if (!db.isConnected()) {
-            System.out.println("DatabaseTest SKIPPED: " + db.getLastError());
-            System.out.println("(download sqlite-jdbc.jar into the lib folder, then run again)");
-            return;
+                System.out.println("DatabaseTest SKIPPED: " + db.getLastError());
+                System.out.println("(download sqlite-jdbc.jar into the lib folder, then run again)");
+        return;
         }
 
         // D1: save 3 items, close, open again, load them back
@@ -106,10 +112,10 @@ public class DatabaseTest {
         System.out.println();
         System.out.println(failures == 0 ? "ALL DATABASE TESTS PASSED" : failures + " DATABASE TEST(S) FAILED");
         if (failures > 0) System.exit(1);
-    }
+}
 
-    private static void check(String id, String what, String expected, String actual, boolean ok) {
-        System.out.println((ok ? "PASS " : "FAIL ") + id + " | " + what + " | expected: " + expected + " | actual: " + actual);
-        if (!ok) failures++;
-    }
+        private static void check(String id, String what, String expected, String actual, boolean ok) {
+                System.out.println((ok ? "PASS " : "FAIL ") + id + " | " + what + " | expected: " + expected + " | actual: " + actual);
+                if (!ok) failures++;
+        }
 }

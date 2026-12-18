@@ -8,7 +8,8 @@
  *   - Youssef Nasr - [25102386]
  *   - Farah Tawfik - [25100243]
  *
- * Developed by: Mohamed (GUI bonus). Reports: unresolved items sorted by date or category, and the count per status.
+ * Developed by: Mohamed (GUI).
+ * Reports: unresolved items sorted by date or category, and the count per status.
  */
 package gui;
 
@@ -42,6 +43,7 @@ public class ReportsPage extends Page implements ActionListener {
         top.add(categoryButton);
         top.add(new JLabel("      "));
         ItemStatus[] all = ItemStatus.values();
+        
         for (int i = 0; i < all.length; i++) {
             counts[i] = new JLabel(all[i].name() + ": 0");
             counts[i].setFont(Style.BOLD);
@@ -67,9 +69,11 @@ public class ReportsPage extends Page implements ActionListener {
         Style.setButtonColor(categoryButton, sortBy.equals("category") ? Style.PRIMARY : Style.GRAY);
         int[] n = system.countByStatus();
         ItemStatus[] all = ItemStatus.values();
+        
         for (int i = 0; i < counts.length; i++) counts[i].setText(all[i].name() + ": " + n[i]);
         model.setRowCount(0);
         MyList<Item> list = system.getUnresolvedItems(sortBy);
+        
         for (int i = 0; i < list.size(); i++) {
             Item it = list.get(i);
             model.addRow(new Object[]{it.getItemId(), it.getDescription(), it.getCategory(), it.getDateFound(),

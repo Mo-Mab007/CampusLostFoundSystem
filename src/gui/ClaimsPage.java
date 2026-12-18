@@ -8,7 +8,10 @@
  *   - Youssef Nasr - [25102386]
  *   - Farah Tawfik - [25100243]
  *
- * Developed by: Mohamed (GUI bonus). Claims: submit a claim, and review the oldest pending claim first (first in, first out).
+ * Developed by: Mohamed (GUI). 
+ * Claims: 
+ *        - submit a claim 
+ *        - review the oldest pending claim first (first in, first out).
  */
 package gui;
 

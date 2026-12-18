@@ -8,7 +8,8 @@
  *   - Youssef Nasr - [25102386]
  *   - Farah Tawfik - [25100243]
  *
- * Developed by: Mohamed (GUI bonus). Colors, fonts and small helpers that give every page the same look.
+ * Developed by: Mohamed (GUI). 
+ * Colors,fonts and giving every page the same look.
  */
 package gui;
 
@@ -50,7 +51,7 @@ public class Style {
 
     public static final String[] CATEGORIES = {"", "Bags", "Electronics", "Keys", "Books", "Wallets", "IDs", "Clothes", "Other"};
 
-    /** Color that belongs to an item or claim status word. */
+    // Color that belongs to an item or claim status word.
     public static Color statusColor(String status) {
         if (status.equals("STORED")) return PRIMARY;
         if (status.equals("CLAIMED") || status.equals("PENDING")) return AMBER;
@@ -59,7 +60,7 @@ public class Style {
         return TEXT;
     }
 
-    // ---------- labels ----------
+    // labels
 
     public static JLabel title(String text) {
         JLabel l = new JLabel(text);
@@ -82,7 +83,7 @@ public class Style {
         return l;
     }
 
-    // ---------- fields, buttons, cards ----------
+    // fields, buttons, cards
 
     public static JTextField field() {
         JTextField f = new JTextField();
@@ -100,7 +101,7 @@ public class Style {
         return b;
     }
 
-    /** A small caption above a field, for forms. */
+    // A small caption above a field, for forms.
     public static JPanel labeled(String caption, JComponent field) {
         JPanel p = new JPanel();
         p.setOpaque(false);
@@ -118,7 +119,7 @@ public class Style {
         return p;
     }
 
-    /** A white panel with a thin border: the "card" every block sits on. */
+    // A white panel with a thin border: the "card" every block sits on.
     public static JPanel card() {
         JPanel p = new JPanel(new java.awt.BorderLayout(0, 10));
         p.setBackground(Color.WHITE);
@@ -128,7 +129,7 @@ public class Style {
         return p;
     }
 
-    /** A button with rounded corners and a color. */
+    // A button with rounded corners and a color. 
     public static JButton button(String text, Color color, ActionListener listener, String command) {
         RoundButton b = new RoundButton(text, color);
         b.setActionCommand(command);
@@ -136,7 +137,7 @@ public class Style {
         return b;
     }
 
-    /** Change the color of a button made by button(), for example to show which one is selected. */
+    // Change the color of a button made by button(), for example to show which one is selected.
     public static void setButtonColor(JButton b, Color color) {
         ((RoundButton) b).color = color;
         b.repaint();
@@ -169,7 +170,7 @@ public class Style {
         }
     }
 
-    // ---------- tables ----------
+    // tables 
 
     public static DefaultTableModel model(String... columns) {
         return new DefaultTableModel(columns, 0) {
@@ -192,7 +193,7 @@ public class Style {
         return t;
     }
 
-    /** Preferred width of each column, in pixels (the table shrinks them if the window is small). */
+    // Preferred width of each column, in pixels (the table shrinks them if the window is small).
     public static void widths(JTable t, int... widths) {
         for (int i = 0; i < widths.length; i++) t.getColumnModel().getColumn(i).setPreferredWidth(widths[i]);
     }
@@ -204,20 +205,20 @@ public class Style {
         return s;
     }
 
-    /** Striped rows; status words (STORED, CLAIMED, ...) are shown in their color. */
+    // Striped rows; status words STORED, CLAIMED and other are shown in their color.
     private static class CellRenderer extends DefaultTableCellRenderer {
         @Override
-        public Component getTableCellRendererComponent(JTable table, Object value, boolean selected,
-                                                       boolean focus, int row, int column) {
-            Component c = super.getTableCellRendererComponent(table, value, selected, false, row, column);
-            setBorder(BorderFactory.createEmptyBorder(0, 8, 0, 8));
-            if (!selected) c.setBackground(row % 2 == 0 ? Color.WHITE : new Color(0xF8FAFC));
-            String text = value == null ? "" : value.toString();
-            boolean isStatus = text.equals("STORED") || text.equals("CLAIMED") || text.equals("PENDING") || text.equals("RETURNED")
-                    || text.equals("VERIFIED") || text.equals("DISPOSED") || text.equals("REJECTED");
-            c.setForeground(isStatus ? statusColor(text) : TEXT);
-            c.setFont(isStatus ? BOLD : BASE);
-            return c;
+        public Component getTableCellRendererComponent(JTable table, Object value, boolean selected,boolean focus, int row, int column) 
+        {
+                Component c = super.getTableCellRendererComponent(table, value, selected, false, row, column);
+                setBorder(BorderFactory.createEmptyBorder(0, 8, 0, 8));
+                if (!selected) c.setBackground(row % 2 == 0 ? Color.WHITE : new Color(0xF8FAFC));
+                String text = value == null ? "" : value.toString();
+                boolean isStatus = text.equals("STORED") || text.equals("CLAIMED") || text.equals("PENDING") || text.equals("RETURNED")
+                        || text.equals("VERIFIED") || text.equals("DISPOSED") || text.equals("REJECTED");
+                c.setForeground(isStatus ? statusColor(text) : TEXT);
+                c.setFont(isStatus ? BOLD : BASE);
+                return c;
         }
     }
 }

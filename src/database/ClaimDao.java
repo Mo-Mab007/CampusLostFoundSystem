@@ -19,7 +19,9 @@ import structures.MyList;
 public class ClaimDao {
     private final DatabaseManager db;
 
-    public ClaimDao(DatabaseManager db) { this.db = db; }
+    public ClaimDao(DatabaseManager db) { 
+        this.db = db; 
+    }
 
     /** Insert a new claim row. Return true on success. */
     public boolean saveClaim(Claim claim) {
@@ -48,9 +50,16 @@ public class ClaimDao {
                 });
     }
 
-    private static String statusName(ClaimStatus s) { return s == null ? ClaimStatus.PENDING.name() : s.name(); }
+    private static String statusName(ClaimStatus s) { 
+        return s == null ? ClaimStatus.PENDING.name() : s.name(); 
+    }
 
     private static ClaimStatus parseStatus(String s) {
-        try { return ClaimStatus.valueOf(s); } catch (Exception e) { return ClaimStatus.PENDING; }
+        try { 
+            return ClaimStatus.valueOf(s); 
+        } 
+        catch (Exception e) { 
+            return ClaimStatus.PENDING; 
+        }
     }
 }

@@ -8,7 +8,8 @@
  *   - Youssef Nasr - [25102386]
  *   - Farah Tawfik - [25100243]
  *
- * Developed by: Mohamed. Shared class - do NOT edit. Ask Mohamed if you need a change.
+ * Developed by: Mohamed. 
+ * Shared class between the model and the database: an item that was found on campus.
  */
 package model;
 
@@ -31,18 +32,40 @@ public class Item {
         this.status = status;
     }
 
-    public int getItemId() { return itemId; }
-    public String getDescription() { return description; }
-    public String getCategory() { return category; }
-    public String getDateFound() { return dateFound; }
-    public String getLocation() { return location; }
-    public ItemStatus getStatus() { return status; }
+    public int getItemId() { 
+        return itemId; 
+    }
+    public String getDescription() { 
+        return description; 
+    }
+    public String getCategory() { 
+        return category; 
+    }
+    public String getDateFound() { 
+        return dateFound; 
+    }
+    public String getLocation() { 
+        return location; 
+    }
+    public ItemStatus getStatus() { 
+        return status; 
+    }
 
-    public void setDescription(String description) { this.description = description; }
-    public void setCategory(String category) { this.category = category; }
-    public void setDateFound(String dateFound) { this.dateFound = dateFound; }
-    public void setLocation(String location) { this.location = location; }
-    public void setStatus(ItemStatus status) { this.status = status; }
+    public void setDescription(String description) { 
+        this.description = description; 
+    }
+    public void setCategory(String category) { 
+        this.category = category; 
+    }
+    public void setDateFound(String dateFound) { 
+        this.dateFound = dateFound; 
+    }
+    public void setLocation(String location) { 
+        this.location = location; 
+    }
+    public void setStatus(ItemStatus status) { 
+        this.status = status; 
+    }
 
     @Override
     public String toString() {

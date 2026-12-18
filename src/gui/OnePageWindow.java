@@ -8,7 +8,9 @@
  *   - Youssef Nasr - [25102386]
  *   - Farah Tawfik - [25100243]
  *
- * Developed by: Mohamed (GUI bonus). The plain one-page window (start it with --plain): every function of the project on one screen.
+ * Developed by: Mohamed (GUI).
+ * This is the first Version of the GUI. It is a single window with all functions of the project. 
+ * every function of the project on one screen.
  * It calls ONLY service.LostFoundSystem. No logic and no SQL here.
  */
 package gui;
@@ -97,7 +99,9 @@ public class OnePageWindow extends JFrame implements ActionListener {
         this.system = system;
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         addWindowListener(new WindowAdapter() {
-            @Override public void windowClosing(WindowEvent e) { OnePageWindow.this.system.close(); }
+            @Override public void windowClosing(WindowEvent e) { 
+                OnePageWindow.this.system.close(); 
+            }
         });
 
         JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT));
@@ -202,7 +206,7 @@ public class OnePageWindow extends JFrame implements ActionListener {
         refresh();
     }
 
-    // ---------- small builders ----------
+    // small builders 
 
     private static DefaultTableModel model(String... cols) {
         return new DefaultTableModel(cols, 0) {
@@ -272,13 +276,20 @@ public class OnePageWindow extends JFrame implements ActionListener {
         return o == null ? "" : o.toString();
     }
 
-    private String staffName() { return staff.getText().trim(); }
+    private String staffName() { 
+        return staff.getText().trim(); 
+    }
 
-    private void say(String msg) { message.setText("  " + msg); }
+    private void say(String msg) { 
+        message.setText("  " + msg); 
+    }
 
-    private void print(String line) { log.append(line + "\n"); log.setCaretPosition(log.getDocument().getLength()); }
+    private void print(String line) { 
+        log.append(line + "\n"); 
+        log.setCaretPosition(log.getDocument().getLength()); 
+    }
 
-    // ---------- refresh ----------
+    // refresh
 
     private void refresh() {
         showItems(system.getAllItems());
@@ -317,11 +328,13 @@ public class OnePageWindow extends JFrame implements ActionListener {
         return shownItems.get(row);
     }
 
-    // ---------- actions ----------
+    // actions
 
     private void addItem() {
         Item it = system.addItem(itemDesc.getText(), text(itemCat), itemDate.getText(), itemPlace.getText(), staffName());
-        if (it == null) { say(system.getLastError()); return; }
+        if (it == null) { 
+            say(system.getLastError()); return; 
+        }
         say("Item #" + it.getItemId() + " was added.");
         itemDesc.setText("");
         itemPlace.setText("");
@@ -331,7 +344,9 @@ public class OnePageWindow extends JFrame implements ActionListener {
     private void addReport() {
         MissingReport r = system.addMissingReport(repOwner.getText(), repContact.getText(), repDesc.getText(), text(repCat),
                 repDate.getText(), repPlace.getText(), repDetails.getText());
-        if (r == null) { say(system.getLastError()); return; }
+        if (r == null) { 
+            say(system.getLastError()); return; 
+        }
         say("Lost report #" + r.getReportId() + " was saved.");
         repOwner.setText("");
         repContact.setText("");
@@ -393,24 +408,34 @@ public class OnePageWindow extends JFrame implements ActionListener {
 
     private void review(boolean verified) {
         Claim next = system.viewNextClaim();
-        if (next == null) { say("There are no pending claims."); return; }
+        
+        if (next == null) { 
+            say("There are no pending claims."); return; 
+        }
+        
         Item it = system.findItemById(next.getItemId());
         String q = "Oldest claim #" + next.getClaimId() + " by " + next.getClaimantName() + "\n"
                 + "Says: " + next.getIdentifyingDetails() + "\n"
                 + "Item #" + next.getItemId() + ": " + (it == null ? "?" : it.getDescription()) + "\n\n"
                 + (verified ? "Did you check that this person is the owner?\nThe item will be RETURNED."
                             : "Reject this claim? The item goes back to STORED.");
+        
         if (JOptionPane.showConfirmDialog(this, q, verified ? "Verify owner" : "Reject claim",
                 JOptionPane.YES_NO_OPTION) != JOptionPane.YES_OPTION) return;
         Claim done = system.reviewNextClaim(verified, staffName());
-        if (done == null) { say(system.getLastError()); return; }
+        
+        if (done == null) { 
+            say(system.getLastError()); return; 
+        }
         say("Claim #" + done.getClaimId() + " is " + done.getStatus() + ".");
         refresh();
     }
 
     private void findMatches() {
         int row = repTable.getSelectedRow();
-        if (row < 0 || row >= shownReports.size()) { say("Select a lost report first."); return; }
+        if (row < 0 || row >= shownReports.size()) { 
+            say("Select a lost report first."); return; 
+        }
         MissingReport r = shownReports.get(row);
         MyList<Item> matches = system.getPossibleMatches(r);
         print("--- Possible matches for lost report #" + r.getReportId() + " (" + r.getDescription() + "), best first ---");

@@ -18,7 +18,9 @@ import structures.MyList;
 public class EventDao {
     private final DatabaseManager db;
 
-    public EventDao(DatabaseManager db) { this.db = db; }
+    public EventDao(DatabaseManager db) { 
+        this.db = db; 
+    }
 
     /** Insert a new history event row. Return true on success. */
     public boolean saveEvent(StatusEvent e) {

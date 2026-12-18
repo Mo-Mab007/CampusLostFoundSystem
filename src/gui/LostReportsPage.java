@@ -8,7 +8,8 @@
  *   - Youssef Nasr - [25102386]
  *   - Farah Tawfik - [25100243]
  *
- * Developed by: Mohamed (GUI bonus). Lost reports: record what a student lost and see possible matches (suggestions only).
+ * Developed by: Mohamed (GUI). 
+ * Lost reports: record what a student lost and see possible matches (suggestions only).
  */
 package gui;
 

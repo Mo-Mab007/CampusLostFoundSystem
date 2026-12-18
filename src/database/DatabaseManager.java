@@ -8,11 +8,10 @@
  *   - Youssef Nasr - [25102386]
  *   - Farah Tawfik - [25100243]
  *
- * Developed by: Mohamed (database bonus).
- * Storage only: searching an item by ID uses the BST (ItemBST), never an SQL query.
- * SQL exists ONLY inside this package (src/database/).
- *
- * Library used: SQLite JDBC driver (sqlite-jdbc.jar in lib/), Xerial, Apache License 2.0.
+ * Developed by: Mohamed (database).
+ * Storage only: searching an item by ID uses the BST (ItemBST), no SQL query.
+ * Library used: 
+ *          - SQLite JDBC driver (sqlite-jdbc.jar in lib/)
  * If the driver is not on the classpath the system still runs in memory-only mode.
  */
 package database;
@@ -23,7 +22,6 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.sql.Types;
 import structures.MyList;
 
@@ -60,14 +58,22 @@ public class DatabaseManager {
         executeUpdate("CREATE TABLE IF NOT EXISTS status_events (event_id INTEGER PRIMARY KEY, item_id INTEGER NOT NULL, timestamp TEXT, actor TEXT, action TEXT, old_status TEXT, new_status TEXT, note TEXT)");
     }
 
-    public boolean isConnected() { return connection != null; }
+    public boolean isConnected() { 
+        return connection != null; 
+    }
 
-    public Connection getConnection() { return connection; }
+    public Connection getConnection() { 
+        return connection; 
+    }
 
-    public String getDbPath() { return dbPath; }
+    public String getDbPath() { 
+        return dbPath; 
+    }
 
     /** Text of the last error ("" when everything is fine). */
-    public String getLastError() { return lastError; }
+    public String getLastError() { 
+        return lastError; 
+    }
 
     /**
      * Run an INSERT / UPDATE / DELETE / CREATE statement.
@@ -76,6 +82,7 @@ public class DatabaseManager {
      */
     public int executeUpdate(String sql, Object... params) {
         if (connection == null) return -1;
+        
         try (PreparedStatement ps = connection.prepareStatement(sql)) {
             bind(ps, params);
             return ps.executeUpdate();
@@ -85,7 +92,7 @@ public class DatabaseManager {
         }
     }
 
-    /** Run a SELECT and turn every row into an object. Never returns null. */
+    /** Run a SELECT and turn every row into an object. This Never returns null. */
     public <T> MyList<T> query(String sql, RowReader<T> reader, Object... params) {
         MyList<T> result = new MyList<T>();
         if (connection == null) return result;
@@ -102,7 +109,12 @@ public class DatabaseManager {
 
     public void close() {
         if (connection != null) {
-            try { connection.close(); } catch (SQLException e) { lastError = describe(e); }
+            try { 
+                connection.close(); 
+            } 
+            catch (SQLException e) { 
+                lastError = describe(e); 
+            }
             connection = null;
         }
     }
@@ -119,7 +131,7 @@ public class DatabaseManager {
     private static String describe(SQLException e) {
         String m = String.valueOf(e.getMessage());
         if (m.contains("No suitable driver"))
-            return "SQLite driver not found. Put sqlite-jdbc.jar in the lib folder and start the program with lib/* on the classpath.";
+            return "SQLite driver not found. Please make sure sqlite-jdbc.jar is in the lib/ folder and on the classpath.";
         return m;
     }
 }

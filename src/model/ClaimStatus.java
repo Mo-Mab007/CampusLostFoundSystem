@@ -8,7 +8,8 @@
  *   - Youssef Nasr - [25102386]
  *   - Farah Tawfik - [25100243]
  *
- * Developed by: Mohamed. Shared class - do NOT edit. Ask Mohamed if you need a change.
+ * Developed by: Mohamed. 
+ * Shared class between the model and the database: a claim on a stored item.
  */
 package model;
 

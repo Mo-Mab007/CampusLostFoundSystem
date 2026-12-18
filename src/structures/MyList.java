@@ -8,7 +8,9 @@
  *   - Youssef Nasr - [25102386]
  *   - Farah Tawfik - [25100243]
  *
- * Developed by: Mohamed. Shared class - do NOT edit. Ask Mohamed if you need a change.
+ * Developed by: Mohamed. 
+ * Shared class between the model and the database: a simple growable list (backed by a plain array). 
+ * Use it whenever a method must return "many" things. 
  */
 package structures;
 
@@ -40,9 +42,13 @@ public class MyList<T> {
         data[index] = value;
     }
 
-    public int size() { return size; }
+    public int size() { 
+        return size; 
+    }
 
-    public boolean isEmpty() { return size == 0; }
+    public boolean isEmpty() { 
+        return size == 0; 
+    }
 
     private void checkIndex(int index) {
         if (index < 0 || index >= size)

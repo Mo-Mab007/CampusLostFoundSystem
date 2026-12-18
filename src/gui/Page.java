@@ -8,12 +8,12 @@
  *   - Youssef Nasr - [25102386]
  *   - Farah Tawfik - [25100243]
  *
- * Developed by: Mohamed (GUI bonus). Base class of every page: a title, a subtitle, a body, and a refresh() method.
+ * Developed by: Mohamed (GUI). 
+ * Base class of every page: a title, a subtitle, a body, and a refresh() method.
  */
 package gui;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
 import javax.swing.BorderFactory;
 import javax.swing.JComponent;
 import javax.swing.JPanel;

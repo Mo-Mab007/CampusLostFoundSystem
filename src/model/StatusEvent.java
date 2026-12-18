@@ -8,7 +8,8 @@
  *   - Youssef Nasr - [25102386]
  *   - Farah Tawfik - [25100243]
  *
- * Developed by: Mohamed. Shared class - do NOT edit. Ask Mohamed if you need a change.
+ * Developed by: Mohamed. 
+ * Shared class between the model and the database: one entry in the history of an item (status change or claim action).
  */
 package model;
 
@@ -24,25 +25,41 @@ public class StatusEvent {
     private final String note;
 
     public StatusEvent(int eventId, int itemId, String timestamp, String actor, String action,
-                       String oldStatus, String newStatus, String note) {
-        this.eventId = eventId;
-        this.itemId = itemId;
-        this.timestamp = timestamp;
-        this.actor = actor;
-        this.action = action;
-        this.oldStatus = oldStatus;
-        this.newStatus = newStatus;
-        this.note = note;
+        String oldStatus, String newStatus, String note) {
+            this.eventId = eventId;
+            this.itemId = itemId;
+            this.timestamp = timestamp;
+            this.actor = actor;
+            this.action = action;
+            this.oldStatus = oldStatus;
+            this.newStatus = newStatus;
+            this.note = note;
     }
 
-    public int getEventId() { return eventId; }
-    public int getItemId() { return itemId; }
-    public String getTimestamp() { return timestamp; }
-    public String getActor() { return actor; }
-    public String getAction() { return action; }
-    public String getOldStatus() { return oldStatus; }
-    public String getNewStatus() { return newStatus; }
-    public String getNote() { return note; }
+    public int getEventId() { 
+        return eventId; 
+    }
+    public int getItemId() { 
+        return itemId; 
+    }
+    public String getTimestamp() { 
+        return timestamp; 
+    }
+    public String getActor() { 
+        return actor; 
+    }
+    public String getAction() { 
+        return action; 
+    }
+    public String getOldStatus() { 
+        return oldStatus; 
+    }
+    public String getNewStatus() { 
+        return newStatus; 
+    }
+    public String getNote() { 
+        return note; 
+    }
 
     @Override
     public String toString() {

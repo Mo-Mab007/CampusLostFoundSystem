@@ -8,8 +8,10 @@
  *   - Youssef Nasr - [25102386]
  *   - Farah Tawfik - [25100243]
  *
- * Developed by: Mohamed. Shared class - do NOT edit. Ask Mohamed if you need a change.
+ * Developed by: Mohamed. 
+ * Shared class between the model and the database: a claim on a stored item.
  */
+
 package model;
 
 /** A person's claim on a stored item. Waits in the claim queue until staff review it. */
@@ -24,8 +26,7 @@ public class Claim {
     private String reviewedBy;      // staff name, null until reviewed
     private String dateReviewed;    // yyyy-MM-dd, null until reviewed
 
-    public Claim(int claimId, int itemId, String claimantName, String contact,
-                 String identifyingDetails, String dateSubmitted, ClaimStatus status) {
+    public Claim(int claimId, int itemId, String claimantName, String contact, String identifyingDetails, String dateSubmitted, ClaimStatus status) {
         this.claimId = claimId;
         this.itemId = itemId;
         this.claimantName = claimantName;
@@ -35,19 +36,43 @@ public class Claim {
         this.status = status;
     }
 
-    public int getClaimId() { return claimId; }
-    public int getItemId() { return itemId; }
-    public String getClaimantName() { return claimantName; }
-    public String getContact() { return contact; }
-    public String getIdentifyingDetails() { return identifyingDetails; }
-    public String getDateSubmitted() { return dateSubmitted; }
-    public ClaimStatus getStatus() { return status; }
-    public String getReviewedBy() { return reviewedBy; }
-    public String getDateReviewed() { return dateReviewed; }
+    public int getClaimId() { 
+        return claimId; 
+    }
+    public int getItemId() { 
+        return itemId; 
+    }
+    public String getClaimantName() { 
+        return claimantName; 
+    }
+    public String getContact() { 
+        return contact; 
+    }
+    public String getIdentifyingDetails() { 
+        return identifyingDetails; 
+    }
+    public String getDateSubmitted() { 
+        return dateSubmitted; 
+    }
+    public ClaimStatus getStatus() { 
+        return status; 
+    }
+    public String getReviewedBy() { 
+        return reviewedBy; 
+    }
+    public String getDateReviewed() { 
+        return dateReviewed; 
+    }
 
-    public void setStatus(ClaimStatus status) { this.status = status; }
-    public void setReviewedBy(String reviewedBy) { this.reviewedBy = reviewedBy; }
-    public void setDateReviewed(String dateReviewed) { this.dateReviewed = dateReviewed; }
+    public void setStatus(ClaimStatus status) { 
+        this.status = status; 
+    }
+    public void setReviewedBy(String reviewedBy) { 
+        this.reviewedBy = reviewedBy; 
+    }
+    public void setDateReviewed(String dateReviewed) { 
+        this.dateReviewed = dateReviewed; 
+    }
 
     @Override
     public String toString() {

@@ -18,7 +18,9 @@ import structures.MyList;
 public class MissingReportDao {
     private final DatabaseManager db;
 
-    public MissingReportDao(DatabaseManager db) { this.db = db; }
+    public MissingReportDao(DatabaseManager db) { 
+        this.db = db; 
+    }
 
     /** Insert a new missing-report row. Return true on success. */
     public boolean saveReport(MissingReport r) {

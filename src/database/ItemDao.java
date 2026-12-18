@@ -8,7 +8,7 @@
  *   - Youssef Nasr - [25102386]
  *   - Farah Tawfik - [25100243]
  *
- * Developed by: Mohamed. Table: items. Storage only (searching by ID uses the BST).
+ * Developed by: Mohamed. Table: items. Storage only (searching by ID Using BST).
  */
 package database;
 
@@ -19,7 +19,9 @@ import structures.MyList;
 public class ItemDao {
     private final DatabaseManager db;
 
-    public ItemDao(DatabaseManager db) { this.db = db; }
+    public ItemDao(DatabaseManager db) { 
+        this.db = db; 
+    }
 
     /** Insert a new item row. Return true on success. */
     public boolean saveItem(Item item) {
@@ -47,9 +49,16 @@ public class ItemDao {
                         rs.getString(5), parseStatus(rs.getString(6))));
     }
 
-    private static String statusName(ItemStatus s) { return s == null ? ItemStatus.STORED.name() : s.name(); }
+    private static String statusName(ItemStatus s) { 
+        return s == null ? ItemStatus.STORED.name() : s.name(); 
+    }
 
     private static ItemStatus parseStatus(String s) {
-        try { return ItemStatus.valueOf(s); } catch (Exception e) { return ItemStatus.STORED; }
+        try { 
+            return ItemStatus.valueOf(s); 
+        } 
+        catch (Exception e) { 
+            return ItemStatus.STORED; 
+        }
     }
 }

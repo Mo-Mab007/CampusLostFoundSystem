@@ -24,26 +24,42 @@ public class MissingReport {
     private String identifyingDetails;  // marks, colour, brand, contents, ...
 
     public MissingReport(int reportId, String ownerName, String contact, String description,
-                         String category, String approxDate, String location,
-                         String identifyingDetails) {
-        this.reportId = reportId;
-        this.ownerName = ownerName;
-        this.contact = contact;
-        this.description = description;
-        this.category = category;
-        this.approxDate = approxDate;
-        this.location = location;
-        this.identifyingDetails = identifyingDetails;
+        String category, String approxDate, String location,
+            String identifyingDetails) {
+            this.reportId = reportId;
+            this.ownerName = ownerName;
+            this.contact = contact;
+            this.description = description;
+            this.category = category;
+            this.approxDate = approxDate;
+            this.location = location;
+            this.identifyingDetails = identifyingDetails;
     }
 
-    public int getReportId() { return reportId; }
-    public String getOwnerName() { return ownerName; }
-    public String getContact() { return contact; }
-    public String getDescription() { return description; }
-    public String getCategory() { return category; }
-    public String getApproxDate() { return approxDate; }
-    public String getLocation() { return location; }
-    public String getIdentifyingDetails() { return identifyingDetails; }
+    public int getReportId() { 
+        return reportId; 
+    }
+    public String getOwnerName() { 
+        return ownerName; 
+    }
+    public String getContact() { 
+        return contact; 
+    }
+    public String getDescription() { 
+        return description; 
+    }
+    public String getCategory() { 
+        return category; 
+    }
+    public String getApproxDate() { 
+        return approxDate; 
+    }
+    public String getLocation() { 
+        return location; 
+    }
+    public String getIdentifyingDetails() { 
+        return identifyingDetails; 
+    }
 
     @Override
     public String toString() {
