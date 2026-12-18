@@ -11,10 +11,6 @@ A program for campus staff: record found items, take lost-item reports, search a
 - Youssef Nasr - [25102386]
 - Farah Tawfik - [25100243]
 
-## Requirements
-
-A JDK, Java 8 or newer (`javac -version`).
-
 ## Setup (one time): the database driver
 
 The database is SQLite through JDBC. Download `sqlite-jdbc-3.36.0.3.jar` from
@@ -88,8 +84,3 @@ docs/                         description, rubric, specification, design package
 ## Rules of the project
 
 No built-in data structures or algorithms for the required parts (no `ArrayList`, `LinkedList`, `Queue`, `Stack`, `HashMap`, `TreeMap`, `Collections.sort`, `Arrays.sort`); services do not print and contain no SQL or Swing; dates are `yyyy-MM-dd` Strings; IDs are `int`. Details: `docs/project_specification.md`.
-
-## References
-
-- SQLite JDBC driver (Xerial), Apache License 2.0: https://github.com/xerial/sqlite-jdbc
-- Add any other source used by the team.
